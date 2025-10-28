@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Medical Eye Disease Detection Design System */
+
+@layer base {
+  :root {
+    /* Base colors */
+    --background: 240 100% 99%;
+    --foreground: 213 31% 15%;
+
+    /* Card system */
+    --card: 0 0% 100%;
+    --card-foreground: 213 31% 15%;
+
+    /* Popover system */
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 31% 15%;
+
+    /* Medical primary colors - Professional medical blue */
+    --primary: 208 87% 40%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 208 87% 60%;
+    --primary-dark: 208 87% 25%;
+
+    /* Medical secondary - Medical teal */
+    --secondary: 174 72% 33%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-light: 174 72% 50%;
+
+    /* Success/Healthy - Medical green */
+    --success: 142 71% 35%;
+    --success-foreground: 0 0% 100%;
+    --success-light: 142 71% 88%;
+
+    /* Warning/Attention - Medical amber */
+    --warning: 38 100% 50%;
+    --warning-foreground: 0 0% 100%;
+    --warning-light: 38 100% 90%;
+
+    /* Error/Critical - Medical red */
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --destructive-light: 0 84% 93%;
+
+    /* Neutral system */
+    --muted: 213 17% 96%;
+    --muted-foreground: 213 17% 45%;
+    --accent: 213 17% 96%;
+    --accent-foreground: 213 31% 15%;
+
+    /* Interface elements */
+    --border: 213 17% 90%;
+    --input: 213 17% 90%;
+    --ring: 208 87% 40%;
+
+    /* Medical gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-light)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--secondary-light)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    --gradient-success: linear-gradient(135deg, hsl(var(--success)), hsl(var(--success-light)));
+    
+    /* Medical shadows */
+    --shadow-medical: 0 4px 20px -4px hsl(var(--primary) / 0.15);
+    --shadow-card: 0 2px 8px -2px hsl(213 17% 0% / 0.08);
+    --shadow-elevated: 0 8px 30px -8px hsl(var(--primary) / 0.2);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode for medical application */
+    --background: 213 31% 8%;
+    --foreground: 213 17% 95%;
+
+    --card: 213 31% 10%;
+    --card-foreground: 213 17% 95%;
+
+    --popover: 213 31% 10%;
+    --popover-foreground: 213 17% 95%;
+
+    --primary: 208 87% 60%;
+    --primary-foreground: 213 31% 8%;
+    --primary-light: 208 87% 70%;
+    --primary-dark: 208 87% 35%;
+
+    --secondary: 174 72% 50%;
+    --secondary-foreground: 213 31% 8%;
+    --secondary-light: 174 72% 60%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 213 31% 8%;
+    --success-light: 142 71% 20%;
+
+    --warning: 38 100% 60%;
+    --warning-foreground: 213 31% 8%;
+    --warning-light: 38 100% 15%;
+
+    --destructive: 0 84% 65%;
+    --destructive-foreground: 213 31% 8%;
+    --destructive-light: 0 84% 15%;
+
+    --muted: 213 31% 15%;
+    --muted-foreground: 213 17% 65%;
+    --accent: 213 31% 15%;
+    --accent-foreground: 213 17% 95%;
+
+    --border: 213 31% 18%;
+    --input: 213 31% 18%;
+    --ring: 208 87% 60%;
+    
+    --sidebar-background: 213 31% 8%;
+    --sidebar-foreground: 213 17% 95%;
+    --sidebar-primary: 208 87% 60%;
+    --sidebar-primary-foreground: 213 31% 8%;
+    --sidebar-accent: 213 31% 15%;
+    --sidebar-accent-foreground: 213 17% 95%;
+    --sidebar-border: 213 31% 18%;
+    --sidebar-ring: 208 87% 60%;
+
+    /* Dark gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-light)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--secondary-light)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    --gradient-success: linear-gradient(135deg, hsl(var(--success)), hsl(var(--success-light)));
+    
+    /* Dark shadows */
+    --shadow-medical: 0 4px 20px -4px hsl(var(--primary) / 0.25);
+    --shadow-card: 0 2px 8px -2px hsl(0 0% 0% / 0.3);
+    --shadow-elevated: 0 8px 30px -8px hsl(var(--primary) / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Medical typography */
+  .text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-hero {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Medical animation keyframes */
+  @keyframes pulse-medical {
+    0%, 100% {
+      box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 8px hsl(var(--primary) / 0);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-pulse-medical {
+    animation: pulse-medical 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.3);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+}
